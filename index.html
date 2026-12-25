@@ -9,6 +9,13 @@
 
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    if (typeof QRCode === 'undefined') {
+      var qrFallbackScript = document.createElement('script');
+      qrFallbackScript.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+      document.head.appendChild(qrFallbackScript);
+    }
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
   <style>
@@ -302,11 +309,15 @@
       display: flex; align-items: center; justify-content: center; gap: 5px;
       margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0;
     }
+    .qr-card-logo {
+      width: 22px; height: 22px; object-fit: contain; border-radius: 4px; flex-shrink: 0;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
     .qr-card-school {
       font-size: 9.5px; font-weight: 700; color: #334155; line-height: 1.2; text-align: left;
       overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     }
-    .qr-card .qr-img { display: flex; justify-content: center; margin-bottom: 6px; }
+    .qr-card .qr-img { display: flex; justify-content: center; align-items: center; min-height: 116px; margin-bottom: 6px; }
     .qr-card .qr-id { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
     .qr-card .qr-label { font-size: 12px; font-weight: 600; margin-top: 2px; word-break: break-word; }
     .qr-card .qr-extra { font-size: 10.5px; color: var(--muted); }
@@ -367,7 +378,7 @@
     .modal-card { background: #fff; border-radius: 16px; padding: 18px; width: 100%; max-width: 340px; text-align: center; }
     .modal-card-wide { max-width: 580px; max-height: 92vh; overflow-y: auto; text-align: left; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .modal-qr { display: flex; justify-content: center; margin: 14px 0; }
+    .modal-qr { display: flex; justify-content: center; align-items: center; min-height: 186px; margin: 14px 0; }
 
     .step-box { border: 1px solid var(--border); background: #f8fafc; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
     .step-title { font-size: 13px; font-weight: 700; color: var(--primary-dark); margin: 0 0 6px; }
@@ -1630,12 +1641,37 @@
       `).join('');
     }
 
+    function drawQrInto(container, text, size) {
+      container.innerHTML = '';
+      const val = String(text || '').trim();
+      if (!val) {
+        container.innerHTML = '<span style="font-size:11px;color:#b91c1c;font-weight:700;">ID નથી</span>';
+        return;
+      }
+      if (typeof QRCode === 'function') {
+        try {
+          new QRCode(container, {
+            text: val,
+            width: size,
+            height: size,
+            correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : 1
+          });
+          return;
+        } catch (_) {}
+      }
+      const img = document.createElement('img');
+      img.width = size;
+      img.height = size;
+      img.alt = 'QR ' + val;
+      img.style.display = 'block';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(val);
+      container.appendChild(img);
+    }
+
     function openQrModal(id, label, extra) {
       document.getElementById('qrModalId').textContent = id;
       document.getElementById('qrModalLabel').textContent = label + (extra ? ' • ' + extra : '');
-      const box = document.getElementById('qrModalBox');
-      box.innerHTML = '';
-      new QRCode(box, { text: id, width: 180, height: 180 });
+      drawQrInto(document.getElementById('qrModalBox'), id, 180);
       document.getElementById('qrModal').classList.add('open');
     }
 
@@ -1773,21 +1809,45 @@
       const items = type === 'students' ? state.students : state.books;
       const grid = document.getElementById('qrGrid');
       grid.innerHTML = '';
+      const logo = state.settings.schoolLogo || '';
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">QR બનાવવા માટે કોઈ રેકોર્ડ નથી.</div>';
+        return;
+      }
+
       items.forEach(item => {
         const card = document.createElement('div');
         card.className = 'qr-card';
+
+        const brand = document.createElement('div');
+        brand.className = 'qr-card-brand';
+        if (logo) {
+          const lImg = document.createElement('img');
+          lImg.className = 'qr-card-logo';
+          lImg.src = logo;
+          lImg.alt = 'લોગો';
+          brand.appendChild(lImg);
+        }
+        const sDiv = document.createElement('div');
+        sDiv.className = 'qr-card-school';
+        sDiv.textContent = state.settings.schoolName || '';
+        brand.appendChild(sDiv);
+
         const imgBox = document.createElement('div');
         imgBox.className = 'qr-img';
-        new QRCode(imgBox, { text: item.id, width: 112, height: 112 });
-        card.innerHTML = `
-          <div class="qr-card-brand"><div class="qr-card-school">${escapeHtml(state.settings.schoolName || '')}</div></div>
-        `;
-        card.appendChild(imgBox);
-        card.innerHTML += `
+        drawQrInto(imgBox, item.id, 112);
+
+        const meta = document.createElement('div');
+        meta.innerHTML = `
           <div class="qr-id">${escapeHtml(item.id)}</div>
           <div class="qr-label">${escapeHtml(type === 'students' ? item.name : item.title)}</div>
           <div class="qr-extra">${escapeHtml(type === 'students' ? (item.std || '') : (item.author || ''))}</div>
         `;
+
+        card.appendChild(brand);
+        card.appendChild(imgBox);
+        card.appendChild(meta);
         grid.appendChild(card);
       });
     }
@@ -2166,6 +2226,9 @@
       renderBooks();
       renderReport();
       renderTeachers();
+      if (document.getElementById('sub-qr').classList.contains('active')) {
+        renderQrSheet();
+      }
     }
 
     renderAll();
