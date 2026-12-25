@@ -675,7 +675,7 @@
           </div>
           <div class="field">
             <label for="settingSheetPin">તમારો શિક્ષક PIN *</label>
-            <input type="password" id="settingSheetPin" placeholder="દા.ત. 4815 (T01 Admin નમૂના PIN)">
+            <input type="password" id="settingSheetPin" placeholder="તમારો 4+ અંકનો અંગત PIN">
           </div>
           <button class="btn btn-primary" style="margin-bottom:8px;" onclick="connectGoogleSheet()">🔗 જોડો અને સિંક કરો</button>
           <div class="btn-row" style="margin-bottom:8px;">
@@ -1036,7 +1036,7 @@
         try { transactions = JSON.parse(localStorage.getItem(KEYS.tx) || '[]'); } catch { transactions = []; }
         localStorage.setItem(KEYS.init, '1');
       }
-      syncState = sheetUrl ? 'online' : 'local';
+      syncState = sheetUrl ? (sheetPin ? 'online' : 'pending_pin') : 'local';
     }
 
     function saveLocal() {
@@ -1064,8 +1064,11 @@
     }
 
     // ---------- શિક્ષક PIN સ્વિચ મોડલ ----------
-    function openPinModal(errMsg = '') {
+    const DEFAULT_PIN_MODAL_SUB = 'તમારા પોતાના PIN થી સિંક કરો, જેથી તમારું નામ દરેક એન્ટ્રીમાં નોંધાય.';
+
+    function openPinModal(errMsg = '', customSub = '') {
       document.getElementById('pinModalInput').value = '';
+      document.getElementById('pinModalSub').textContent = customSub || DEFAULT_PIN_MODAL_SUB;
       if (errMsg) showMsg('pinModalMsg', errMsg, 'error');
       else clearMsg('pinModalMsg');
       document.getElementById('pinModal').classList.add('open');
@@ -1085,6 +1088,8 @@
         localStorage.setItem(KEYS.sheetPin, sheetPin);
         document.getElementById('settingSheetPin').value = sheetPin;
         applyServerData(data);
+        fillSettingsInputs();
+        setDefaultDueDate();
         closePinModal();
         showMsg('sheetConnMsg', `✅ ${currentTeacher.name} (${currentTeacher.role}) તરીકે જોડાઈ ગયા!`, 'success');
       } catch (err) {
@@ -1819,6 +1824,12 @@
 
     async function syncFromSheet(silent = false) {
       if (!sheetUrl) return;
+      if (!sheetPin) {
+        syncState = 'pending_pin';
+        updateSyncUI();
+        if (!silent) openPinModal('', 'Google Sheet લિંક સેટ છે. સિંક કરવા તમારો અંગત શિક્ષક PIN દાખલ કરો.');
+        return;
+      }
       try {
         const data = await apiCall('getAll');
         applyServerData(data);
@@ -1896,6 +1907,10 @@
         txt.textContent = 'લોકલ મોડ (Google Sheet જોડેલી નથી)';
         btnQuick.style.display = 'none'; btnSwitch.style.display = 'none';
         btnUp.style.display = 'none'; btnDis.style.display = 'none'; btnClr.style.display = 'inline-flex';
+      } else if (syncState === 'pending_pin' || !sheetPin) {
+        txt.textContent = 'લિંક જોડાઈ ગઈ • 🔑 PIN દાખલ કરો';
+        btnQuick.style.display = 'none'; btnSwitch.style.display = 'inline-flex';
+        btnUp.style.display = 'none'; btnDis.style.display = 'inline-flex'; btnClr.style.display = 'none';
       } else if (syncState === 'error') {
         dot.classList.add('err');
         txt.textContent = 'સિંક ભૂલ — ઇન્ટરનેટ / PIN તપાસો';
@@ -2810,14 +2825,74 @@
       showMsg('settingsMsg', 'લોકલ ડેટા સાફ થઈ ગયો છે.', 'warn');
     }
 
+    // ---------- મેજિક લિંક (?api=...) ----------
+    function isValidAppsScriptUrl(raw) {
+      const cleaned = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().replace(/\/+$/, '');
+      return /^https:\/\/script\.google\.com\/(?:a\/macros\/[A-Za-z0-9.-]+\/|macros\/)s\/[A-Za-z0-9_-]+\/exec$/.test(cleaned);
+    }
+
+    function applyMagicApiFromUrl() {
+      let params;
+      try { params = new URLSearchParams(window.location.search); } catch { return { status: 'none' }; }
+      if (!params.has('api')) return { status: 'none' };
+
+      const rawApi = (params.get('api') || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().replace(/\/+$/, '');
+      // એડ્રેસ બારમાંથી ?api=... હટાવીને લિંક સાફ રાખો
+      try {
+        params.delete('api');
+        const qs = params.toString();
+        const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+      } catch {}
+
+      if (!isValidAppsScriptUrl(rawApi)) {
+        return { status: 'invalid' };
+      }
+
+      const prevUrl = localStorage.getItem(KEYS.sheetUrl) || '';
+      if (rawApi !== prevUrl) {
+        // નવી Apps Script URL આવી હોવાથી જૂના PIN/શિક્ષક કેશ સાફ કરો (સુરક્ષા માટે)
+        sheetUrl = rawApi;
+        sheetPin = '';
+        currentTeacher = null;
+        teachers = [];
+        showTeacherPins = false;
+        lastSync = '';
+        localStorage.setItem(KEYS.sheetUrl, sheetUrl);
+        localStorage.removeItem(KEYS.sheetPin);
+        localStorage.removeItem(KEYS.teacher);
+        localStorage.removeItem(KEYS.lastSync);
+        syncState = 'pending_pin';
+        return { status: 'updated' };
+      }
+
+      sheetUrl = rawApi;
+      if (!sheetPin) syncState = 'pending_pin';
+      return { status: sheetPin ? 'unchanged' : 'need_pin' };
+    }
+
     // ---------- શરૂઆત ----------
     loadLocal();
+    const magicResult = applyMagicApiFromUrl();
     document.getElementById('stId').value = suggestNextId(students, 'S');
     document.getElementById('bkId').value = suggestNextId(books, 'B');
     fillSettingsInputs();
     setDefaultDueDate();
     renderAll();
-    if (isSheetConnected()) syncFromSheet(true);
+    if (magicResult.status === 'invalid') {
+      openSettings().then(() => {
+        showMsg('sheetConnMsg', '⚠ મેજિક લિંકમાં માન્ય Google Apps Script (.../exec) URL મળી નથી. કૃપા કરીને સાચી લિંક ફરીથી ખોલો અથવા URL જાતે પેસ્ટ કરો.', 'error');
+      });
+    } else if (isSheetConnected()) {
+      if (sheetPin) {
+        syncFromSheet(true);
+      } else {
+        const sub = (magicResult.status === 'updated' || magicResult.status === 'need_pin')
+          ? '✅ Google Sheet લિંક આપમેળે જોડાઈ ગઈ છે! હવે તમારો અંગત શિક્ષક PIN દાખલ કરો.'
+          : 'Google Sheet લિંક સેટ છે. આગળ વધવા તમારો અંગત શિક્ષક PIN દાખલ કરો.';
+        openPinModal('', sub);
+      }
+    }
   </script>
 </body>
 </html>
