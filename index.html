@@ -968,6 +968,9 @@
       waTemplate: 'lib_wa_template'
     };
 
+    // અહીં તમારી Google Apps Script Web App URL (ડિફોલ્ટ) મુકેલી છે:
+    const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzXhSaTfNBnsSbrY1M3YCTrVgLGOl5OokkYLckbdE4OvGeBvOrQm3UNDe2bS7jLnTws4g/exec';
+
     const DEFAULT_WA_TEMPLATE =
 `નમસ્તે {name} ({std}),
 {school} તરફથી નમ્ર યાદી:
@@ -988,7 +991,7 @@
     let currentTeacher = null;
     let showTeacherPins = false;
 
-    let sheetUrl = '';
+    let sheetUrl = DEFAULT_SHEET_URL;
     let sheetPin = '';
     let lastSync = '';
     let waTemplate = '';
@@ -1008,7 +1011,7 @@
 
     // ---------- લોડ / સેવ ----------
     function loadLocal() {
-      sheetUrl = localStorage.getItem(KEYS.sheetUrl) || '';
+      sheetUrl = localStorage.getItem(KEYS.sheetUrl) || DEFAULT_SHEET_URL;
       sheetPin = localStorage.getItem(KEYS.sheetPin) || '';
       lastSync = localStorage.getItem(KEYS.lastSync) || '';
       waTemplate = localStorage.getItem(KEYS.waTemplate) || '';
@@ -1085,6 +1088,7 @@
       try {
         const data = await apiCall('getAll', {}, sheetUrl, pin);
         sheetPin = pin;
+        localStorage.setItem(KEYS.sheetUrl, sheetUrl);
         localStorage.setItem(KEYS.sheetPin, sheetPin);
         document.getElementById('settingSheetPin').value = sheetPin;
         applyServerData(data);
@@ -2849,7 +2853,7 @@
         return { status: 'invalid' };
       }
 
-      const prevUrl = localStorage.getItem(KEYS.sheetUrl) || '';
+      const prevUrl = localStorage.getItem(KEYS.sheetUrl) || DEFAULT_SHEET_URL;
       if (rawApi !== prevUrl) {
         // નવી Apps Script URL આવી હોવાથી જૂના PIN/શિક્ષક કેશ સાફ કરો (સુરક્ષા માટે)
         sheetUrl = rawApi;
