@@ -53,7 +53,20 @@
     }
 
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .school-title { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.25; }
+    .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .header-text { min-width: 0; flex: 1; }
+    .header-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+    .school-title { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.25; word-break: break-word; }
     .header-by {
       font-size: 12.5px;
       font-weight: 600;
@@ -300,10 +313,141 @@
 
     .qr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .qr-card { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 10px 8px; text-align: center; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    .qr-card-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .qr-card-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      border-radius: 4px;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .qr-card-school {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.2;
+      text-align: left;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
     .qr-card .qr-img { display: flex; justify-content: center; margin-bottom: 6px; }
     .qr-card .qr-id { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
     .qr-card .qr-label { font-size: 12px; font-weight: 600; margin-top: 2px; word-break: break-word; }
     .qr-card .qr-extra { font-size: 10.5px; color: var(--muted); }
+
+    .logo-setting-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-preview-box {
+      width: 78px;
+      height: 78px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .logo-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+    .logo-preview-empty {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .logo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .report-screen-header {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1px solid #bfdbfe;
+    }
+    .report-screen-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+      display: none;
+    }
+    .report-screen-school {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .report-screen-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .qr-modal-brand {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qr-modal-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 2px;
+      flex-shrink: 0;
+      display: none;
+    }
+    .qr-modal-school {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      text-align: left;
+    }
 
     .app-footer {
       max-width: 680px;
@@ -315,6 +459,21 @@
       color: var(--muted);
       line-height: 1.4;
       word-break: break-word;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .footer-logo {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 1px;
+      flex-shrink: 0;
+      display: none;
     }
 
     nav.bottom-nav {
@@ -409,8 +568,8 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .welcome-icon {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       margin: 0 auto 12px;
       border-radius: 20px;
       background: linear-gradient(135deg, #dbeafe, #eff6ff);
@@ -419,6 +578,18 @@
       justify-content: center;
       font-size: 38px;
       box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+      overflow: hidden;
+    }
+    .welcome-icon.has-logo {
+      background: #fff;
+      border: 1.5px solid #dbeafe;
+    }
+    .welcome-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      display: none;
     }
     .welcome-badge {
       display: inline-block;
@@ -494,17 +665,39 @@
     }
 
     .print-only { display: none; }
+    .print-brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      max-width: 100%;
+    }
+    .print-brand-text { text-align: center; }
+    .print-brand-row.has-logo .print-brand-text { text-align: left; }
+    .print-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 2px;
+      background: #fff;
+      flex-shrink: 0;
+      display: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     @media print {
       header, nav.bottom-nav, .no-print, .sub-tabs, #busyToast, #welcomeOverlay, .app-footer { display: none !important; }
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       main { max-width: 100%; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin: 0; }
       .tab-page, .sub-page { display: none !important; }
       body.printing-qr #tab-more, body.printing-qr #sub-qr { display: block !important; }
-      body.printing-qr .qr-print-header { display: block !important; text-align: center; margin-bottom: 10px; }
+      body.printing-qr .qr-print-header { display: block !important; text-align: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1; }
       body.printing-qr .qr-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       body.printing-report #tab-more, body.printing-report #sub-report { display: block !important; }
-      body.printing-report .report-print-header { display: block !important; text-align: center; margin-bottom: 12px; }
+      body.printing-report .report-print-header { display: block !important; text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid #cbd5e1; }
       body.printing-report .table-wrap { overflow: visible; }
       body.printing-report th, body.printing-report td { font-size: 10.5px; padding: 4px; }
     }
@@ -515,7 +708,7 @@
   <!-- વેલકમ સ્ક્રીન -->
   <div id="welcomeOverlay" class="no-print" aria-live="polite" onclick="if(event.target===this) closeWelcome()">
     <div class="welcome-card">
-      <div class="welcome-icon" id="welcomeIcon">📚</div>
+      <div class="welcome-icon" id="welcomeIcon"><img id="welcomeLogoImg" class="welcome-logo-img" src="" alt="શાળાનો લોગો"><span id="welcomeIconEmoji">📚</span></div>
       <div class="welcome-badge" id="welcomeBadge">ડિજિટલ લાઇબ્રેરી</div>
       <h2 class="welcome-title" id="welcomeTitle">આપનું હાર્દિક સ્વાગત છે!</h2>
       <div class="welcome-school" id="welcomeSchoolName">મારી શાળા ડિજિટલ લાઇબ્રેરી</div>
@@ -530,11 +723,14 @@
 
   <header>
     <div class="header-top">
-      <div>
-        <h1 class="school-title" id="headerSchoolName">શાળા નં. 32: ડિજિટલ લાઇબ્રેરી <span class="header-by">by ચિરાગ સચાણીયા</span></h1>
-        <div class="school-sub" id="headerRulesSub">મુદત: 7 દિવસ • લેટ ફાઈન: ₹2/દિવસ</div>
+      <div class="header-brand">
+        <img id="headerSchoolLogo" class="header-logo" src="" alt="શાળાનો લોગો">
+        <div class="header-text">
+          <h1 class="school-title" id="headerSchoolName">શાળા નં. 32: ડિજિટલ લાઇબ્રેરી <span class="header-by">by ચિરાગ સચાણીયા</span></h1>
+          <div class="school-sub" id="headerRulesSub">મુદત: 7 દિવસ • લેટ ફાઈન: ₹2/દિવસ</div>
+        </div>
       </div>
-      <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="openSettings()">⚙️</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;flex-shrink:0;" onclick="openSettings()">⚙️</button>
     </div>
 
     <div class="stats-bar">
@@ -737,8 +933,21 @@
       <div id="sub-report" class="sub-page active">
         <div class="card">
           <div class="print-only report-print-header">
-            <h2 id="printReportSchool" style="margin:0;"></h2>
-            <div id="printReportDate" style="font-size:12px;color:#475569;margin-top:4px;"></div>
+            <div class="print-brand-row" id="printReportBrandRow">
+              <img id="printReportLogo" class="print-logo" src="" alt="શાળાનો લોગો">
+              <div class="print-brand-text">
+                <h2 id="printReportSchool" style="margin:0;font-size:18px;line-height:1.25;"></h2>
+                <div id="printReportDate" style="font-size:12px;color:#475569;margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="reportScreenHeader" class="report-screen-header no-print">
+            <img id="reportScreenLogo" class="report-screen-logo" src="" alt="શાળાનો લોગો">
+            <div style="min-width:0;flex:1;">
+              <div id="reportScreenSchool" class="report-screen-school"></div>
+              <div class="report-screen-sub">પુસ્તક ઇશ્યુ, ડ્યુ ડેટ, દંડ અને શિક્ષક રિપોર્ટ</div>
+            </div>
           </div>
 
           <div class="card-title no-print">📊 હિસ્ટ્રી, ડ્યુ ડેટ, દંડ અને શિક્ષક રિપોર્ટ</div>
@@ -792,7 +1001,12 @@
       <div id="sub-qr" class="sub-page">
         <div class="card">
           <div class="print-only qr-print-header">
-            <h2 id="qrPrintTitle" style="margin:0;"></h2>
+            <div class="print-brand-row" id="qrPrintBrandRow">
+              <img id="qrPrintLogo" class="print-logo" src="" alt="શાળાનો લોગો">
+              <div class="print-brand-text">
+                <h2 id="qrPrintTitle" style="margin:0;font-size:17px;line-height:1.25;"></h2>
+              </div>
+            </div>
           </div>
           <div class="card-title no-print">QR કોડ સ્ટીકર શીટ (A4 PDF)</div>
           <div class="no-print" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
@@ -811,6 +1025,28 @@
 
       <!-- સેટિંગ્સ -->
       <div id="sub-settings" class="sub-page">
+        <div class="card">
+          <div class="card-title">🏫 શાળાનો લોગો (બધા પેજ અને રિપોર્ટ માટે)</div>
+          <div id="adminLogoLockNote" class="note-box" style="display:none;">
+            શાળાનો લોગો ઉમેરવા, બદલવા અથવા હટાવવા માટે <b>Admin PIN</b> જરૂરી છે.
+          </div>
+          <div class="logo-setting-row">
+            <div class="logo-preview-box">
+              <img id="logoPreviewImg" class="logo-preview-img" src="" alt="શાળાનો લોગો પ્રીવ્યુ">
+              <span id="logoPreviewEmpty" class="logo-preview-empty">લોગો નથી</span>
+            </div>
+            <div class="logo-actions">
+              <input type="file" id="schoolLogoInput" accept="image/*" hidden onchange="handleSchoolLogoSelect(event)">
+              <button type="button" id="btnUploadSchoolLogo" class="btn btn-primary btn-sm" style="padding:10px 12px;" onclick="triggerLogoUpload()">🖼️ શાળાનો લોગો ઉમેરો / બદલો</button>
+              <button type="button" id="btnRemoveSchoolLogo" class="btn btn-danger btn-sm" style="padding:9px 12px;display:none;" onclick="removeSchoolLogo()">🗑 લોગો હટાવો</button>
+            </div>
+          </div>
+          <div class="field-hint" style="color:var(--muted);margin-top:8px;font-weight:400;">
+            PNG, JPG, WebP અથવા SVG ઇમેજ પસંદ કરો. લોગો આપમેળે રિસાઇઝ થઈને બધા પેજ (હેડર, ફૂટર), વેલકમ સ્ક્રીન, QR સ્ટીકર, સિંગલ QR કાર્ડ અને PDF રિપોર્ટમાં દેખાશે.
+          </div>
+          <div id="logoMsg" class="msg-box"></div>
+        </div>
+
         <div class="card">
           <div class="card-title">☁️ Google Sheet ઓનલાઇન કનેક્શન</div>
           <p style="font-size:12px;color:var(--muted);margin-top:0;line-height:1.45;">
@@ -961,7 +1197,7 @@
     </section>
   </main>
 
-  <div class="app-footer no-print" id="appFooterCredit">મારી શાળા લાયબ્રેરી સોફ્ટવેર by ચિરાગ સચાણીયા</div>
+  <div class="app-footer no-print"><img id="footerSchoolLogo" class="footer-logo" src="" alt="લોગો"><span id="appFooterCredit">મારી શાળા લાયબ્રેરી સોફ્ટવેર by ચિરાગ સચાણીયા</span></div>
 
   <nav class="bottom-nav no-print">
     <button class="nav-btn active" data-tab="issue" onclick="switchTab('issue')"><span class="ico">📤</span><span>ઇશ્યુ</span></button>
@@ -1078,6 +1314,10 @@
   <!-- સિંગલ QR પોપઅપ -->
   <div id="qrModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeQrModal()">
     <div class="modal-card">
+      <div id="qrModalBrand" class="qr-modal-brand">
+        <img id="qrModalLogo" class="qr-modal-logo" src="" alt="શાળાનો લોગો">
+        <div id="qrModalSchoolName" class="qr-modal-school"></div>
+      </div>
       <div id="qrModalTitle" style="font-weight:700;font-size:16px;"></div>
       <div id="qrModalSub" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
       <div id="qrModalCode" class="modal-qr"></div>
@@ -1133,7 +1373,8 @@
 
 કૃપા કરીને આ પુસ્તક વહેલી તકે લાઇબ્રેરીમાં જમા કરાવશો. આભાર!`;
 
-    let settings = { schoolName: 'મારી શાળા ડિજિટલ લાઇબ્રેરી', loanDays: 7, finePerDay: 2, maxFine: 0 };
+    let settings = { schoolName: 'મારી શાળા ડિજિટલ લાઇબ્રેરી', loanDays: 7, finePerDay: 2, maxFine: 0, schoolLogo: '' };
+    const LOGO_MAX_DATA_URL_LEN = 38000;
     let students = [];
     let books = [];
     let transactions = [];
@@ -1190,6 +1431,8 @@
 
     function updateWelcomeContent(teacher) {
       const iconEl = document.getElementById('welcomeIcon');
+      const emojiEl = document.getElementById('welcomeIconEmoji');
+      const logoImg = document.getElementById('welcomeLogoImg');
       const badgeEl = document.getElementById('welcomeBadge');
       const titleEl = document.getElementById('welcomeTitle');
       const schoolEl = document.getElementById('welcomeSchoolName');
@@ -1199,15 +1442,23 @@
       schoolEl.textContent = settings.schoolName;
       creditEl.textContent = formatSoftwareCredit(settings.schoolName);
 
+      const hasLogo = Boolean(settings.schoolLogo);
+      if (iconEl) iconEl.classList.toggle('has-logo', hasLogo);
+      if (logoImg) {
+        logoImg.src = hasLogo ? settings.schoolLogo : '';
+        logoImg.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (emojiEl) emojiEl.style.display = hasLogo ? 'none' : 'inline';
+
       if (teacher && teacher.name) {
         const isAdminRole = teacher.role === 'Admin';
-        iconEl.textContent = isAdminRole ? '👑' : '👋';
+        if (emojiEl) emojiEl.textContent = isAdminRole ? '👑' : '👋';
         badgeEl.textContent = isAdminRole ? 'Admin • ડિજિટલ લાઇબ્રેરી' : 'શિક્ષક • ડિજિટલ લાઇબ્રેરી';
         badgeEl.classList.toggle('admin', isAdminRole);
         titleEl.textContent = `${getGreetingText()}, ${teacher.name}!`;
         subEl.textContent = 'આપનું હાર્દિક સ્વાગત છે! હવે તમે QR સ્કેન કરીને પુસ્તક ઇશ્યુ, જમા અને રિપોર્ટનું કામ સરળતાથી કરી શકો છો.';
       } else {
-        iconEl.textContent = '📚';
+        if (emojiEl) emojiEl.textContent = '📚';
         badgeEl.textContent = 'ડિજિટલ લાઇબ્રેરી';
         badgeEl.classList.remove('admin');
         titleEl.textContent = 'આપનું હાર્દિક સ્વાગત છે!';
@@ -1314,13 +1565,277 @@
       localStorage.setItem(KEYS.tx, JSON.stringify(transactions));
     }
 
+    function isValidLogoDataUrl(raw) {
+      return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(String(raw || '').trim());
+    }
+
     function normalizeSettings(obj) {
+      const o = obj || {};
+      const rawLogo = String(o.schoolLogo || '').trim();
       return {
-        schoolName: String(obj.schoolName || 'મારી શાળા ડિજિટલ લાઇબ્રેરી').trim(),
-        loanDays: Math.max(1, parseInt(obj.loanDays, 10) || 7),
-        finePerDay: obj.finePerDay !== undefined && obj.finePerDay !== '' ? Math.max(0, Number(obj.finePerDay) || 0) : 2,
-        maxFine: Math.max(0, Number(obj.maxFine) || 0)
+        schoolName: String(o.schoolName || 'મારી શાળા ડિજિટલ લાઇબ્રેરી').trim(),
+        loanDays: Math.max(1, parseInt(o.loanDays, 10) || 7),
+        finePerDay: o.finePerDay !== undefined && o.finePerDay !== '' ? Math.max(0, Number(o.finePerDay) || 0) : 2,
+        maxFine: Math.max(0, Number(o.maxFine) || 0),
+        schoolLogo: isValidLogoDataUrl(rawLogo) ? rawLogo : ''
       };
+    }
+
+    function updateFavicon(logoUrl) {
+      let icon = document.getElementById('dynamicFavicon');
+      let apple = document.getElementById('dynamicAppleIcon');
+      if (logoUrl) {
+        if (!icon) {
+          icon = document.createElement('link');
+          icon.id = 'dynamicFavicon';
+          icon.rel = 'icon';
+          document.head.appendChild(icon);
+        }
+        icon.href = logoUrl;
+        if (!apple) {
+          apple = document.createElement('link');
+          apple.id = 'dynamicAppleIcon';
+          apple.rel = 'apple-touch-icon';
+          document.head.appendChild(apple);
+        }
+        apple.href = logoUrl;
+      } else {
+        if (icon) icon.remove();
+        if (apple) apple.remove();
+      }
+    }
+
+    function applySchoolLogo() {
+      const logo = settings.schoolLogo || '';
+      const hasLogo = Boolean(logo);
+
+      // હેડર (બધા પેજ પર)
+      const hdrLogo = document.getElementById('headerSchoolLogo');
+      if (hdrLogo) {
+        hdrLogo.src = hasLogo ? logo : '';
+        hdrLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+
+      // ફૂટર (બધા પેજ પર)
+      const ftrLogo = document.getElementById('footerSchoolLogo');
+      if (ftrLogo) {
+        ftrLogo.src = hasLogo ? logo : '';
+        ftrLogo.style.display = hasLogo ? 'inline-block' : 'none';
+      }
+
+      // વેલકમ સ્ક્રીન
+      const wIcon = document.getElementById('welcomeIcon');
+      const wLogo = document.getElementById('welcomeLogoImg');
+      const wEmoji = document.getElementById('welcomeIconEmoji');
+      if (wIcon) wIcon.classList.toggle('has-logo', hasLogo);
+      if (wLogo) {
+        wLogo.src = hasLogo ? logo : '';
+        wLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (wEmoji) wEmoji.style.display = hasLogo ? 'none' : 'inline';
+
+      // રિપોર્ટ સ્ક્રીન બેનર
+      const rHeader = document.getElementById('reportScreenHeader');
+      const rLogo = document.getElementById('reportScreenLogo');
+      const rSchool = document.getElementById('reportScreenSchool');
+      if (rHeader) rHeader.style.display = hasLogo ? 'flex' : 'none';
+      if (rLogo) {
+        rLogo.src = hasLogo ? logo : '';
+        rLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (rSchool) rSchool.textContent = settings.schoolName;
+
+      // PDF / પ્રિન્ટ રિપોર્ટ અને QR શીટ હેડર
+      const prLogo = document.getElementById('printReportLogo');
+      const prRow = document.getElementById('printReportBrandRow');
+      if (prLogo) {
+        prLogo.src = hasLogo ? logo : '';
+        prLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (prRow) prRow.classList.toggle('has-logo', hasLogo);
+
+      const qrPrLogo = document.getElementById('qrPrintLogo');
+      const qrPrRow = document.getElementById('qrPrintBrandRow');
+      if (qrPrLogo) {
+        qrPrLogo.src = hasLogo ? logo : '';
+        qrPrLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (qrPrRow) qrPrRow.classList.toggle('has-logo', hasLogo);
+
+      // સિંગલ QR પોપઅપ
+      const qmBrand = document.getElementById('qrModalBrand');
+      const qmLogo = document.getElementById('qrModalLogo');
+      const qmSchool = document.getElementById('qrModalSchoolName');
+      if (qmBrand) qmBrand.style.display = hasLogo ? 'flex' : 'none';
+      if (qmLogo) {
+        qmLogo.src = hasLogo ? logo : '';
+        qmLogo.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (qmSchool) qmSchool.textContent = settings.schoolName;
+
+      // સેટિંગ્સ પ્રીવ્યુ
+      const prevImg = document.getElementById('logoPreviewImg');
+      const prevEmpty = document.getElementById('logoPreviewEmpty');
+      const btnRem = document.getElementById('btnRemoveSchoolLogo');
+      if (prevImg) {
+        prevImg.src = hasLogo ? logo : '';
+        prevImg.style.display = hasLogo ? 'block' : 'none';
+      }
+      if (prevEmpty) prevEmpty.style.display = hasLogo ? 'none' : 'block';
+      if (btnRem) btnRem.style.display = hasLogo ? 'inline-flex' : 'none';
+
+      // બ્રાઉઝર ટૅબ / હોમસ્ક્રીન આઇકન
+      updateFavicon(logo);
+    }
+
+    function triggerLogoUpload() {
+      if (isSheetConnected() && !isAdmin()) {
+        showMsg('logoMsg', 'શાળાનો લોગો બદલવા માટે Admin PIN જરૂરી છે.', 'error');
+        return;
+      }
+      const inp = document.getElementById('schoolLogoInput');
+      if (!inp) return;
+      inp.value = '';
+      inp.click();
+    }
+
+    function compressLogoFile(file) {
+      return new Promise((resolve, reject) => {
+        const mimeOk = file.type && file.type.startsWith('image/');
+        const extOk = /\.(png|jpe?g|webp|gif|svg)$/i.test(file.name || '');
+        if (!mimeOk && !extOk) {
+          reject(new Error('કૃપા કરીને માન્ય ઇમેજ ફાઇલ (PNG, JPG, WebP, SVG) પસંદ કરો.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ઇમેજ ફાઇલ વાંચવામાં ભૂલ આવી.'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('આ ઇમેજ ફોર્મેટ સપોર્ટેડ નથી અથવા ફાઇલ ખરાબ છે.'));
+          img.onload = () => {
+            try {
+              const origW = img.naturalWidth || img.width || 160;
+              const origH = img.naturalHeight || img.height || 160;
+              const canvas = document.createElement('canvas');
+              const ctx = canvas.getContext('2d');
+
+              const drawAt = (maxDim, fillBg) => {
+                const scale = Math.min(1, maxDim / Math.max(origW, origH));
+                const w = Math.max(1, Math.round(origW * scale));
+                const h = Math.max(1, Math.round(origH * scale));
+                canvas.width = w;
+                canvas.height = h;
+                ctx.clearRect(0, 0, w, h);
+                if (fillBg) {
+                  ctx.fillStyle = fillBg;
+                  ctx.fillRect(0, 0, w, h);
+                }
+                ctx.drawImage(img, 0, 0, w, h);
+              };
+
+              // પહેલા PNG (પારદર્શક બેકગ્રાઉન્ડ જાળવવા માટે)
+              for (const dim of [180, 150, 128]) {
+                drawAt(dim, null);
+                const pngUrl = canvas.toDataURL('image/png');
+                if (pngUrl.length <= LOGO_MAX_DATA_URL_LEN) {
+                  resolve(pngUrl);
+                  return;
+                }
+              }
+
+              // મોટી/ફોટોગ્રાફિક ઇમેજ માટે સફેદ બેકગ્રાઉન્ડ સાથે JPEG કમ્પ્રેશન
+              for (const dim of [180, 160, 140, 120, 96]) {
+                drawAt(dim, '#ffffff');
+                for (const q of [0.85, 0.72, 0.60, 0.48]) {
+                  const jpgUrl = canvas.toDataURL('image/jpeg', q);
+                  if (jpgUrl.length <= LOGO_MAX_DATA_URL_LEN) {
+                    resolve(jpgUrl);
+                    return;
+                  }
+                }
+              }
+
+              reject(new Error('લોગો ઇમેજ બહુ જટિલ/મોટી છે. કૃપા કરીને નાની સાઇઝની PNG અથવા JPG લોગો ઇમેજ પસંદ કરો.'));
+            } catch (err) {
+              reject(new Error('લોગો પ્રોસેસ કરવામાં ભૂલ: ' + (err.message || err)));
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSchoolLogoSelect(event) {
+      const file = event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      if (isSheetConnected() && !isAdmin()) {
+        showMsg('logoMsg', 'શાળાનો લોગો બદલવા માટે Admin PIN જરૂરી છે.', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      try {
+        showMsg('logoMsg', '⏳ લોગો તૈયાર થઈ રહ્યો છે...', 'warn');
+        const dataUrl = await compressLogoFile(file);
+
+        if (isSheetConnected()) {
+          const data = await apiCall('saveSettings', { settings: { schoolLogo: dataUrl } });
+          const hasLogoKey = Boolean(data.settings && Object.prototype.hasOwnProperty.call(data.settings, 'schoolLogo'));
+          applyServerData(data);
+          if (!hasLogoKey) {
+            settings.schoolLogo = dataUrl;
+            saveLocal();
+            renderAll();
+            showMsg('logoMsg', '⚠ લોગો હાલમાં આ ફોનમાં સેવ થયો છે. બધા શિક્ષકોના ફોનમાં સિંક કરવા નવો Code.gs પેસ્ટ કરીને Apps Script માં "New version" Deploy કરો.', 'warn');
+          } else {
+            showMsg('logoMsg', '✅ શાળાનો લોગો સેવ થઈ ગયો અને બધા પેજ તથા રિપોર્ટમાં અપડેટ થઈ ગયો!', 'success');
+          }
+        } else {
+          settings.schoolLogo = dataUrl;
+          saveLocal();
+          renderAll();
+          showMsg('logoMsg', '✅ શાળાનો લોગો સેવ થઈ ગયો અને બધા પેજ તથા રિપોર્ટમાં અપડેટ થઈ ગયો!', 'success');
+        }
+      } catch (err) {
+        if (err && err.authError) openPinModal(err.message);
+        else showMsg('logoMsg', 'લોગો સેવ ન થયો: ' + (err.message || err), 'error');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function removeSchoolLogo() {
+      if (!settings.schoolLogo) return;
+      if (isSheetConnected() && !isAdmin()) {
+        showMsg('logoMsg', 'શાળાનો લોગો હટાવવા માટે Admin PIN જરૂરી છે.', 'error');
+        return;
+      }
+      if (!confirm('શાળાનો લોગો હટાવવો છે? બધા પેજ અને રિપોર્ટમાંથી લોગો નીકળી જશે.')) return;
+
+      try {
+        if (isSheetConnected()) {
+          const data = await apiCall('saveSettings', { settings: { schoolLogo: '' } });
+          const hasLogoKey = Boolean(data.settings && Object.prototype.hasOwnProperty.call(data.settings, 'schoolLogo'));
+          if (!hasLogoKey) {
+            settings.schoolLogo = '';
+            saveLocal();
+            renderAll();
+            showMsg('logoMsg', '⚠ આ ફોનમાંથી લોગો હટી ગયો. Google Sheet માંથી હટાવવા નવો Code.gs અપડેટ કરીને New version Deploy કરો.', 'warn');
+          } else {
+            applyServerData(data);
+            showMsg('logoMsg', '✅ શાળાનો લોગો સફળતાપૂર્વક હટાવી દીધો.', 'success');
+          }
+        } else {
+          settings.schoolLogo = '';
+          saveLocal();
+          renderAll();
+          showMsg('logoMsg', '✅ શાળાનો લોગો સફળતાપૂર્વક હટાવી દીધો.', 'success');
+        }
+      } catch (err) {
+        if (err && err.authError) openPinModal(err.message);
+        else showMsg('logoMsg', 'લોગો હટાવી શકાયો નથી: ' + (err.message || err), 'error');
+      }
     }
 
     function isSheetConnected() { return Boolean(sheetUrl); }
@@ -2081,7 +2596,12 @@
         localStorage.setItem(KEYS.teacher, JSON.stringify(currentTeacher));
       }
       if (Array.isArray(data.teachers)) teachers = data.teachers;
-      if (data.settings) settings = normalizeSettings(data.settings);
+      if (data.settings) {
+        const serverHasLogoKey = Object.prototype.hasOwnProperty.call(data.settings, 'schoolLogo');
+        const prevLogo = settings.schoolLogo || '';
+        settings = normalizeSettings(data.settings);
+        if (!serverHasLogoKey && prevLogo) settings.schoolLogo = prevLogo;
+      }
       students = Array.isArray(data.students) ? data.students : [];
       books = Array.isArray(data.books) ? data.books : [];
       transactions = Array.isArray(data.transactions) ? data.transactions : [];
@@ -2204,8 +2724,15 @@
         btnDis.style.display = 'inline-flex'; btnClr.style.display = 'none';
       }
 
-      document.getElementById('adminSettingsLockNote').style.display = (isSheetConnected() && !adminOk) ? 'block' : 'none';
-      document.getElementById('btnSaveSchoolSettings').disabled = isSheetConnected() && !adminOk;
+      const lockSettings = isSheetConnected() && !adminOk;
+      document.getElementById('adminSettingsLockNote').style.display = lockSettings ? 'block' : 'none';
+      document.getElementById('btnSaveSchoolSettings').disabled = lockSettings;
+      const logoLockNote = document.getElementById('adminLogoLockNote');
+      if (logoLockNote) logoLockNote.style.display = lockSettings ? 'block' : 'none';
+      const btnUpLogo = document.getElementById('btnUploadSchoolLogo');
+      if (btnUpLogo) btnUpLogo.disabled = lockSettings;
+      const btnRemLogo = document.getElementById('btnRemoveSchoolLogo');
+      if (btnRemLogo) btnRemLogo.disabled = lockSettings;
       document.getElementById('restoreWrap').style.display = (!isSheetConnected() || adminOk) ? 'block' : 'none';
     }
 
@@ -2752,6 +3279,8 @@
       const welcomeCreditEl = document.getElementById('welcomeCredit');
       if (welcomeCreditEl) welcomeCreditEl.textContent = creditText;
 
+      applySchoolLogo();
+
       const activeTx = transactions.filter(t => t.status === 'Issued');
       const overdueCount = activeTx.filter(t => getLiveDueInfo(t).isOverdue).length;
 
@@ -2768,6 +3297,8 @@
       renderReport();
       renderTeachersList();
       previewIssueInputs();
+      const qrSubEl = document.getElementById('sub-qr');
+      if (qrSubEl && qrSubEl.classList.contains('active')) renderQrSheet();
     }
 
     function dueBadgeHtml(info) {
@@ -2981,6 +3512,7 @@
 
     // ---------- QR મોડલ / પ્રિન્ટ ----------
     function showSingleQr(id, title, sub) {
+      applySchoolLogo();
       document.getElementById('qrModalTitle').textContent = title;
       document.getElementById('qrModalSub').textContent = sub;
       document.getElementById('qrModalId').textContent = id;
@@ -2993,14 +3525,23 @@
     function closeQrModal() { document.getElementById('qrModal').classList.remove('open'); }
 
     function renderQrSheet() {
+      applySchoolLogo();
       const type = document.getElementById('qrTypeSelect').value;
       const grid = document.getElementById('qrGrid'), list = type === 'students' ? students : books;
       document.getElementById('qrPrintTitle').textContent = `${settings.schoolName} — ${type === 'students' ? 'વિદ્યાર્થી / શિક્ષક QR' : 'પુસ્તકોના QR'}`;
       grid.innerHTML = '';
       if (!list.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">પહેલા યાદીમાં ડેટા ઉમેરો.</div>'; return; }
       if (typeof QRCode === 'undefined') { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">QR લાઇબ્રેરી લોડ થઈ નથી.</div>'; return; }
+      const logo = settings.schoolLogo || '';
       list.forEach(item => {
         const card = document.createElement('div'); card.className = 'qr-card';
+        if (logo) {
+          const brand = document.createElement('div'); brand.className = 'qr-card-brand';
+          const lg = document.createElement('img'); lg.className = 'qr-card-logo'; lg.src = logo; lg.alt = 'લોગો';
+          const sn = document.createElement('div'); sn.className = 'qr-card-school'; sn.textContent = settings.schoolName;
+          brand.append(lg, sn);
+          card.append(brand);
+        }
         const img = document.createElement('div'); img.className = 'qr-img';
         const idEl = document.createElement('div'); idEl.className = 'qr-id'; idEl.textContent = item.id;
         const lbl = document.createElement('div'); lbl.className = 'qr-label'; lbl.textContent = type === 'students' ? item.name : item.title;
@@ -3016,6 +3557,7 @@
     }
 
     function printReport() {
+      applySchoolLogo();
       document.getElementById('printReportSchool').textContent = settings.schoolName + ' — પુસ્તક ઇશ્યુ અને દંડ રિપોર્ટ';
       document.getElementById('printReportDate').textContent = 'તારીખ: ' + formatDateTime(formatNowLocal());
       document.body.classList.add('printing-report');
@@ -3064,7 +3606,9 @@
           if (!Array.isArray(parsed.students) || !Array.isArray(parsed.books) || !Array.isArray(parsed.transactions)) throw new Error('અમાન્ય ફાઇલ');
           if (!confirm(isSheetConnected() ? 'Google Sheet નો હાલનો ડેટા બેકઅપ ફાઇલથી બદલાઈ જશે. આગળ વધવું છે?' : 'હાલનો લોકલ ડેટા બેકઅપ ફાઇલથી બદલાઈ જશે. આગળ વધવું છે?')) return;
 
-          const newSettings = normalizeSettings(parsed.settings || { schoolName: parsed.schoolName || settings.schoolName });
+          const rawSet = Object.assign({}, parsed.settings || { schoolName: parsed.schoolName || settings.schoolName });
+          if (rawSet.schoolLogo === undefined && settings.schoolLogo) rawSet.schoolLogo = settings.schoolLogo;
+          const newSettings = normalizeSettings(rawSet);
           if (typeof parsed.waTemplate === 'string') {
             waTemplate = parsed.waTemplate;
             if (waTemplate) localStorage.setItem(KEYS.waTemplate, waTemplate); else localStorage.removeItem(KEYS.waTemplate);
@@ -3089,17 +3633,21 @@
 
     async function saveSchoolSettings() {
       if (isSheetConnected() && !isAdmin()) { showMsg('settingsMsg', 'નિયમો બદલવા માટે Admin PIN જરૂરી છે.', 'error'); return; }
-      const next = normalizeSettings({
-        schoolName: document.getElementById('settingSchoolName').value,
-        loanDays: document.getElementById('settingLoanDays').value,
-        finePerDay: document.getElementById('settingFinePerDay').value,
-        maxFine: document.getElementById('settingMaxFine').value
-      });
+      const ruleFields = {
+        schoolName: String(document.getElementById('settingSchoolName').value || 'મારી શાળા ડિજિટલ લાઇબ્રેરી').trim(),
+        loanDays: Math.max(1, parseInt(document.getElementById('settingLoanDays').value, 10) || 7),
+        finePerDay: document.getElementById('settingFinePerDay').value !== '' ? Math.max(0, Number(document.getElementById('settingFinePerDay').value) || 0) : 2,
+        maxFine: Math.max(0, Number(document.getElementById('settingMaxFine').value) || 0)
+      };
 
       if (isSheetConnected()) {
-        try { const data = await apiCall('saveSettings', { settings: next }); applyServerData(data); }
+        try { const data = await apiCall('saveSettings', { settings: ruleFields }); applyServerData(data); }
         catch (err) { if (err.authError) openPinModal(err.message); else showMsg('settingsMsg', 'નિયમો સેવ ન થયા: ' + err.message, 'error'); return; }
-      } else { settings = next; saveLocal(); renderAll(); }
+      } else {
+        settings = normalizeSettings(Object.assign({}, ruleFields, { schoolLogo: settings.schoolLogo || '' }));
+        saveLocal();
+        renderAll();
+      }
       setDefaultDueDate();
       showMsg('settingsMsg', '✅ શાળાનું નામ, ડ્યુ ડેટ અને લેટ ફાઈનના નિયમો સેવ થઈ ગયા!', 'success');
     }
