@@ -208,17 +208,6 @@
     .bulk-banner-txt { font-size: 12.5px; color: var(--primary-dark); line-height: 1.35; }
     .bulk-banner-txt b { display: block; font-size: 13.5px; }
 
-    .note-box {
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
     .toggle-row {
       display: flex;
       align-items: center;
@@ -312,10 +301,6 @@
     .qr-card-brand {
       display: flex; align-items: center; justify-content: center; gap: 5px;
       margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0;
-    }
-    .qr-card-logo {
-      width: 22px; height: 22px; object-fit: contain; border-radius: 4px; flex-shrink: 0;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .qr-card-school {
       font-size: 9.5px; font-weight: 700; color: #334155; line-height: 1.2; text-align: left;
@@ -417,7 +402,6 @@
     .welcome-icon.has-logo { background: #fff; border: 1.5px solid #dbeafe; }
     .welcome-logo-img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: none; }
     .welcome-badge { display: inline-block; background: #dbeafe; color: #1e3a8a; font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
-    .welcome-badge.admin { background: #ede9fe; color: #5b21b6; }
     .welcome-title { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.3; word-break: break-word; }
     .welcome-school { font-size: 14.5px; font-weight: 700; color: #1d4ed8; margin-bottom: 10px; word-break: break-word; }
     .welcome-sub { margin: 0 0 18px; font-size: 13px; color: #475569; line-height: 1.5; }
@@ -497,7 +481,7 @@
     <div class="sync-bar">
       <div class="sync-left">
         <span id="syncDot" class="sync-dot"></span>
-        <span id="syncStatusText">લોકલ મોડ (Google Sheet જોડેલી નથી)</span>
+        <span id="syncStatusText">URL લોડ થયેલ છે — PIN દાખલ કરો</span>
       </div>
       <div class="sync-btns">
         <button id="btnSwitchTeacher" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;padding:4px 7px;display:none;" title="શિક્ષક PIN બદલો" onclick="openPinModal('')">🔑</button>
@@ -936,6 +920,7 @@
   <div id="pinModal" class="modal-backdrop no-print" onclick="if(event.target===this) closePinModal()">
     <div class="modal-card">
       <div style="font-weight:800;font-size:17px;color:var(--primary-dark);">🔑 શિક્ષક PIN દાખલ કરો</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Web App URL ઓટોમેટિક લોડ થયેલ છે.</div>
       <div class="field" style="margin-top:12px;text-align:left;">
         <label for="pinModalInput">શિક્ષક PIN</label>
         <input type="password" id="pinModalInput" placeholder="4+ અંકનો PIN" onkeydown="if(event.key==='Enter') submitPinModal()">
@@ -1027,6 +1012,7 @@
 
   <script>
     const STORAGE_KEY = 'digital_library_v1';
+    const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzXhSaTfNBnsSbrY1M3YCTrVgLGOl5OokkYLckbdE4OvGeBvOrQm3UNDe2bS7jLnTws4g/exec';
     const DEFAULT_WA_TEMPLATE =
       'નમસ્તે {name} ({std}),\n{school} માંથી લીધેલ પુસ્તક "{book}" ({bookId}) ની મુદત {dueDate} ના રોજ પૂરી થઈ ગઈ છે ({lateDays} દિવસ મોડું). બાકી દંડ: ₹{fine}. કૃપા કરીને વહેલી તકે જમા કરાવશો.';
 
@@ -1044,7 +1030,7 @@
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         return {
-          sheetUrl: raw.sheetUrl || '',
+          sheetUrl: raw.sheetUrl || DEFAULT_SHEET_URL,
           sheetPin: raw.sheetPin || '',
           currentTeacher: raw.currentTeacher || null,
           teachers: Array.isArray(raw.teachers) ? raw.teachers : [],
@@ -1063,7 +1049,7 @@
         };
       } catch (_) {
         return {
-          sheetUrl: '', sheetPin: '', currentTeacher: null, teachers: [],
+          sheetUrl: DEFAULT_SHEET_URL, sheetPin: '', currentTeacher: null, teachers: [],
           settings: { schoolName: 'શાળા નં. 32: ડિજિટલ લાઇબ્રેરી', loanDays: 7, finePerDay: 2, maxFine: 0, schoolLogo: '', logoVersion: '0' },
           waTemplate: DEFAULT_WA_TEMPLATE, students: [], books: [], transactions: []
         };
@@ -1255,7 +1241,7 @@
     }
 
     function fillSettingsForm() {
-      document.getElementById('settingSheetUrl').value = state.sheetUrl || '';
+      document.getElementById('settingSheetUrl').value = state.sheetUrl || DEFAULT_SHEET_URL;
       document.getElementById('settingSheetPin').value = state.sheetPin || '';
       document.getElementById('settingSchoolName').value = state.settings.schoolName || '';
       document.getElementById('settingLoanDays').value = state.settings.loanDays || 7;
@@ -1289,6 +1275,7 @@
     async function submitPinModal() {
       const pin = document.getElementById('pinModalInput').value.trim();
       if (!pin) return showMsg('pinModalMsg', 'કૃપા કરીને PIN દાખલ કરો.', 'error');
+      state.sheetUrl = state.sheetUrl || DEFAULT_SHEET_URL;
       state.sheetPin = pin;
       saveLocalState();
       closePinModal();
@@ -1885,9 +1872,9 @@
     }
 
     async function connectGoogleSheet() {
-      const url = document.getElementById('settingSheetUrl').value.trim();
+      const url = (document.getElementById('settingSheetUrl').value || '').trim() || DEFAULT_SHEET_URL;
       const pin = document.getElementById('settingSheetPin').value.trim();
-      if (!url || !pin) return showMsg('sheetConnMsg', 'URL અને PIN બંને જરૂરી છે.', 'error');
+      if (!pin) return showMsg('sheetConnMsg', 'PIN જરૂરી છે.', 'error');
       state.sheetUrl = url;
       state.sheetPin = pin;
       saveLocalState();
@@ -1896,12 +1883,13 @@
     }
 
     function disconnectSheet() {
-      state.sheetUrl = '';
+      state.sheetUrl = DEFAULT_SHEET_URL;
       state.sheetPin = '';
       state.currentTeacher = null;
       saveLocalState();
-      setSyncStatus('', 'લોકલ મોડ (Google Sheet જોડેલી નથી)');
+      setSyncStatus('', 'URL લોડ થયેલ છે — PIN દાખલ કરો');
       renderAll();
+      openPinModal('');
     }
 
     async function uploadLocalToSheet() {
@@ -2181,9 +2169,18 @@
     }
 
     renderAll();
+    if (!state.sheetUrl) {
+      state.sheetUrl = DEFAULT_SHEET_URL;
+      saveLocalState();
+    }
+    document.getElementById('settingSheetUrl').value = state.sheetUrl;
+
     if (isSheetConnected()) {
       setSyncStatus('', 'જોડાયેલ છે — સિંક થઈ રહ્યું છે...');
       syncFromSheet();
+    } else {
+      setSyncStatus('', 'URL લોડ થયેલ છે — PIN દાખલ કરો');
+      openPinModal('');
     }
   </script>
 </body>
