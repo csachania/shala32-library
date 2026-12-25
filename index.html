@@ -54,6 +54,12 @@
 
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .school-title { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.25; }
+    .header-by {
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
     .school-sub { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
 
     .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
@@ -525,7 +531,7 @@
   <header>
     <div class="header-top">
       <div>
-        <h1 class="school-title" id="headerSchoolName">મારી શાળા ડિજિટલ લાઇબ્રેરી</h1>
+        <h1 class="school-title" id="headerSchoolName">શાળા નં. 32: ડિજિટલ લાઇબ્રેરી <span class="header-by">by ચિરાગ સચાણીયા</span></h1>
         <div class="school-sub" id="headerRulesSub">મુદત: 7 દિવસ • લેટ ફાઈન: ₹2/દિવસ</div>
       </div>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="openSettings()">⚙️</button>
@@ -2733,7 +2739,10 @@
 
     // ---------- રેન્ડરિંગ ----------
     function renderAll() {
-      document.getElementById('headerSchoolName').textContent = settings.schoolName;
+      const rawName = String(settings.schoolName || '');
+      document.getElementById('headerSchoolName').innerHTML = /ચિરાગ\s*સચાણીયા/.test(rawName)
+        ? esc(rawName)
+        : `${esc(rawName)} <span class="header-by">by ચિરાગ સચાણીયા</span>`;
       const capTxt = settings.maxFine > 0 ? ` (મહત્તમ ₹${settings.maxFine})` : '';
       document.getElementById('headerRulesSub').textContent = `મુદત: ${settings.loanDays} દિવસ • દંડ: ₹${settings.finePerDay}/દિવસ${capTxt}`;
 
